@@ -1,0 +1,25 @@
+﻿<Application x:Class="NewsAggregator.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <!-- Global font -->
+        <Style TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Foreground" Value="#333"/>
+        </Style>
+
+        <!-- List background -->
+        <Style TargetType="ItemsControl">
+            <Setter Property="Background" Value="#f4f4f4"/>
+        </Style>
+
+        <!-- Drop shadow for cards -->
+        <DropShadowEffect x:Key="DropShadow"
+                          Color="Black"
+                          BlurRadius="8"
+                          Direction="270"
+                          ShadowDepth="2"
+                          Opacity="0.2"/>
+    </Application.Resources>
+</Application>

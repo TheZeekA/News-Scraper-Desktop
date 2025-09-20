@@ -1,0 +1,87 @@
+﻿<Window x:Class="News_Scraper.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="News Scraper" Height="700" Width="1100"
+        Icon="pack://application:,,,/Resources/app-icon.ico"
+        Background="#f4f4f4">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- LEFT COLUMN -->
+        <DockPanel Grid.Column="0" LastChildFill="True">
+            <!-- Manage Feeds button -->
+            <Button Content="Manage Feeds" Margin="10" 
+                    DockPanel.Dock="Top"
+                    Click="ManageFeeds_Click"/>
+
+            <!-- News feed list -->
+            <ScrollViewer DockPanel.Dock="Top" VerticalScrollBarVisibility="Auto">
+                <ItemsControl Name="NewsList" Margin="10" HorizontalContentAlignment="Stretch">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0 0 0 8"
+                                    Padding="6"
+                                    Background="White"
+                                    CornerRadius="6"
+                                    BorderBrush="#ddd"
+                                    BorderThickness="1"
+                                    Effect="{DynamicResource DropShadow}"
+                                    PreviewMouseLeftButtonUp="Headline_Click">
+                                <Grid Cursor="Hand">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Image -->
+                                    <Image Source="{Binding ImageUrl}" 
+                                           Width="50" Height="50" 
+                                           Margin="0,0,8,0"
+                                           Stretch="UniformToFill"/>
+
+                                    <!-- Text -->
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Title}"
+                                                   FontSize="13"
+                                                   FontWeight="Bold"
+                                                   TextWrapping="Wrap"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   MaxHeight="40"/>
+                                        <TextBlock Text="{Binding Description}"
+                                                   FontSize="12"
+                                                   Foreground="Gray"
+                                                   TextWrapping="Wrap"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   MaxHeight="60"/>
+                                        <TextBlock Text="{Binding Published, StringFormat={}{0:dd MMM HH:mm}}"
+                                                   FontSize="11"
+                                                   Foreground="Gray"
+                                                   Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- Footer -->
+            <StackPanel DockPanel.Dock="Bottom" Margin="10">
+                <TextBlock Text="Created by Teddy Jones"
+                           FontSize="11"
+                           Foreground="Gray"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- RIGHT COLUMN -->
+        <wv2:WebView2 x:Name="ArticleViewer"
+                      Grid.Column="1"
+                      Margin="10"
+                      DefaultBackgroundColor="White"/>
+    </Grid>
+</Window>
